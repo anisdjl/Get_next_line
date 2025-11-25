@@ -6,7 +6,7 @@
 /*   By: adjelili <adjelili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 14:39:27 by adjelili          #+#    #+#             */
-/*   Updated: 2025/11/25 17:11:39 by adjelili         ###   ########.fr       */
+/*   Updated: 2025/11/25 17:37:57 by adjelili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ char	*get_next_line(int fd)
 		n_bytes = read(fd, buffer, BUFFER_SIZE);
 		ft_fill_stash(buffer, stash);
 	}
-	
 }
 
 // #include <stdio.h>
