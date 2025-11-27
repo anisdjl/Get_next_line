@@ -6,7 +6,7 @@
 /*   By: adjelili <adjelili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 14:39:27 by adjelili          #+#    #+#             */
-/*   Updated: 2025/11/25 17:37:57 by adjelili         ###   ########.fr       */
+/*   Updated: 2025/11/26 11:33:34 by adjelili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,58 +15,33 @@
 char	*get_next_line(int fd)
 {
 	int			n_bytes;
-	char		buffer[BUFFER_SIZE];
-	static char	*stash;
+	char		buffer[31];
+	static char	stash[31];
+	char		string[31];
 	
 	n_bytes = -1;
-	while (n_bytes != 0)
+	while (!string && n_bytes != 0)
 	{
-		n_bytes = read(fd, buffer, BUFFER_SIZE);
+		n_bytes = read(fd, buffer, 30);
 		ft_fill_stash(buffer, stash);
+		if (ft_check_nstash(stash))
+		{
+			string = ft_fill_string(stash, string);
+		}
 	}
+	return (string);
 }
 
-// #include <stdio.h>
-// #include <fcntl.h>
-// #include <stdlib.h>
-// #include <unistd.h>
-// #define BUFFER_SIZE 4
+#include <stdio.h>
+#include <fcntl.h>
+#include <stdlib.h>
+#include <unistd.h>
 
-// int main(void)
-// {
-// 	int		fd;
-// 	char	*filename; // le nom di fichier
-// 	int		nbread;  //  le nombre de caractere lu dans le file
-// 	int		count; // le nombre de fois ou on appelle le read
-// 	char	buff[BUFFER_SIZE + 1];
+int main(void)
+{
+	int	fd;
 	
-// 	filename = "sample.txt";
-// 	fd = open(filename, O_RDONLY);
-// 	if (fd == -1)
-// 	{
-// 		printf("error while openning the file");
-// 		return (0);
-// 	}
-
-// 	//get_next_line(fd);
-	
-// 	nbread = -1;
-// 	count = 0;
-
-// 	while (nbread != 0)
-// 	{
-// 		nbread = read(fd, buff, BUFFER_SIZE);
-
-// 		if (nbread == -1)
-// 		{
-// 			printf("erreur de lecture");
-// 			return (0);
-// 		}
-		
-// 		buff[nbread] = '\0';
-// 		printf("\e[36m%d : [\e[0m%s\e[36m]\e[0m\n", count, buff);
-// 		count++;
-// 	}
-// 	close(fd);
-// 	return (0);
-// }
+	fd = open("sample.txt", O_RDONLY);
+	printf("%s", get_next_line(fd));
+	return (0);
+}

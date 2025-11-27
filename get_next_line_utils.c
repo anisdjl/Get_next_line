@@ -6,7 +6,7 @@
 /*   By: adjelili <adjelili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 14:39:32 by adjelili          #+#    #+#             */
-/*   Updated: 2025/11/25 17:56:59 by adjelili         ###   ########.fr       */
+/*   Updated: 2025/11/26 11:31:34 by adjelili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,15 @@
 void	ft_fill_stash(char *buffer, char *stash)
 {
 	int	y;
-	int	length;
 
 	y = 0;
-	stash = malloc(sizeof(char) * (ft_strlen(stash) + ft_strlen(buffer) + 1));
-	while (buffer[y])
+	//stash = malloc(sizeof(char) * (ft_strlen(stash) + ft_strlen(buffer) + 1));
+	while (y <= 30)
 	{
-		stash[length + y] = buffer[y];
+		stash[y] = buffer[y];
 		y++;
 	}
-	ft_check_nline(stash);
+	stash[y] = '\0';
 }
 
 int	ft_strlen(char *buffer)
@@ -37,8 +36,31 @@ int	ft_strlen(char *buffer)
 	return (y);
 }
 
-char *ft_check_nstash(char *stash)
+int	ft_check_nstash(char *stash)
 {
-	// si y a une \n on fait une string et on la return la ligne et on free
-	// sinon on return rien
+	int		a;
+	
+	a = 0;
+	while (stash[a])
+	{
+		if (stash[a] == '\n')
+		{
+			return (1);
+		}
+		a++;
+	}
+	return (0);
+}
+
+char	*ft_fill_string(char *stash, char *string)
+{
+	int	s;
+	s = 0;
+	while (stash[s] != '\n')
+	{
+		string[s] = stash[s];
+		s++;
+	}
+	string[s] = '\0';
+	return (string);
 }
