@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   gnl.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adjelili <adjelili@student.42.fr>          +#+  +:+       +#+        */
+/*   By: anis <anis@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/26 11:55:43 by adjelili          #+#    #+#             */
-/*   Updated: 2025/11/27 17:19:40 by adjelili         ###   ########.fr       */
+/*   Updated: 2025/11/27 22:36:58 by anis             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,3 +131,23 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	new_str[y] = '\0';
 	return (new_str);
 }
+
+la fonction main qui appelle la gnl en lui envoyant le fd
+
+char *gnl(int fd)
+
+	static char *stash (celle qui va stocker ce qu on a lu a chaque appelle)
+	char buffer[buffersize] (celle qui stock ce qu on lit)
+	char *tmp (malloc puis on free a chaque fois)
+	char *line (celle qu on renvoit)
+	int nbytes (le nombre de bytes lus)
+
+	stash = NULL;
+	tmp = NULL;
+	line = NULL;
+	nbytes = -1
+	while (line == null && nbytes != 0)
+	{
+		nbytes = read(fd, buffer, BUFFER_SIZE)
+		tmp = ft_fill_tmp(stash, tmp)
+	}
