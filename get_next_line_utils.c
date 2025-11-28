@@ -6,61 +6,91 @@
 /*   By: adjelili <adjelili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 14:39:32 by adjelili          #+#    #+#             */
-/*   Updated: 2025/11/26 11:31:34 by adjelili         ###   ########.fr       */
+/*   Updated: 2025/11/28 18:30:25 by adjelili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-void	ft_fill_stash(char *buffer, char *stash)
+char	*ft_line(char *stash)
 {
-	int	y;
+	int		t;
+	char	*line;
 
-	y = 0;
-	//stash = malloc(sizeof(char) * (ft_strlen(stash) + ft_strlen(buffer) + 1));
-	while (y <= 30)
+	t = 0;
+	while (stash[t] != '\n')
+		t++;
+	line = malloc(sizeof(char) * (t + 2));
+	t = 0;
+	while (stash[t] != '\n')
 	{
-		stash[y] = buffer[y];
-		y++;
+		line[t] = stash[t];
+		t++;
 	}
-	stash[y] = '\0';
+	line[t] = '\n';
+	line[t + 1] = '\0';
+	return (line);
 }
 
-int	ft_strlen(char *buffer)
+size_t	min(size_t n1, size_t n2)
 {
-	int	y;
+	if (n1 <= n2)
+		return (n1);
+	return (n2);
+}
+
+char	*ft_substr(char *stash, unsigned int start, size_t len)
+{
+	size_t	y;
+	int		a;
+	char	*str;
 
 	y = 0;
-	while (buffer[y])
-		y++;
-	return (y);
+	if (start >= ft_strlen(stash))
+		return (ft_strdup(""));
+	str = malloc((min(len, ft_strlen(stash) - start) + 1));
+	if (!str)
+		return (NULL);
+	a = start;
+	while (y < len && stash[a])
+		str[y++] = stash[a++];
+	str[y] = '\0';
+	return (str);
 }
 
-int	ft_check_nstash(char *stash)
+char	*ft_update_stash(char *stash)
 {
+	int		start;
+	int		len;
+	char	*new_stash;
+
+	start = 0;
+	while (stash[start] != '\n')
+		start++;
+	start++;
+	len = ft_strlen(stash) - start;
+	new_stash = ft_substr(stash, start, len);
+	free (stash);
+	return (new_stash);
+}
+
+char	*ft_strdup(const char *s)
+{
+	char	*new_str;
 	int		a;
-	
+
 	a = 0;
-	while (stash[a])
+	while (s[a])
+		a++;
+	new_str = malloc(sizeof(char) * a + 1);
+	if (!new_str)
+		return (0);
+	a = 0;
+	while (s[a])
 	{
-		if (stash[a] == '\n')
-		{
-			return (1);
-		}
+		new_str[a] = s[a];
 		a++;
 	}
-	return (0);
-}
-
-char	*ft_fill_string(char *stash, char *string)
-{
-	int	s;
-	s = 0;
-	while (stash[s] != '\n')
-	{
-		string[s] = stash[s];
-		s++;
-	}
-	string[s] = '\0';
-	return (string);
+	new_str[a] = '\0';
+	return (new_str);
 }

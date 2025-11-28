@@ -6,7 +6,7 @@
 /*   By: adjelili <adjelili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 14:38:11 by adjelili          #+#    #+#             */
-/*   Updated: 2025/11/26 11:23:50 by adjelili         ###   ########.fr       */
+/*   Updated: 2025/11/28 18:23:40 by adjelili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,20 @@
 # define BUFFER_SIZE 1000
 # endif
 
-# include <unistd.h>
+#include <stdlib.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <stdint.h>
 
 char	*get_next_line(int fd);
-char	*ft_fill_string(char *stash, char *string);
-int		ft_check_nstash(char *stash);
-int		ft_strlen(char *buffer);
-void	ft_fill_stash(char *buffer, char *stash);
+char	*ft_strjoin(char const *stash, char const *buffer);
+void	*ft_calloc(size_t nmemb, size_t size);
+size_t	ft_strlen(const char *s);
+int		ft_test_n(char *stash);
+char	*ft_line(char *stash);
+char	*ft_substr(char *stash, unsigned int start, size_t len);
+char	*ft_update_stash(char *stash);
+char	*ft_strdup(const char *s);
+size_t	min(size_t n1, size_t n2);
 
 # endif
