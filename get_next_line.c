@@ -6,7 +6,7 @@
 /*   By: adjelili <adjelili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 14:39:27 by adjelili          #+#    #+#             */
-/*   Updated: 2025/11/28 18:33:21 by adjelili         ###   ########.fr       */
+/*   Updated: 2025/12/01 16:49:54 by adjelili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,34 @@
 
 char	*get_next_line(int fd)
 {
-	char		buffer[BUFFER_SIZE + 1];
+	char		*buffer;
 	static char	*stash;
 	char		*line;
 	int			nbytes;
 
 	line = NULL;
+	if (BUFFER_SIZE <= 0 || fd < 0)
+		return (NULL);
 	nbytes = 1;
 	while (line == NULL && nbytes != 0)
 	{
+		buffer = malloc(sizeof(char) * (BUFFER_SIZE) + 1);
+		if (!buffer)
+			return (NULL);
 		nbytes = read(fd, buffer, BUFFER_SIZE);
+		if (nbytes < 0)
+		{
+			free (buffer);
+			if (stash)
+    		{
+        		free(stash);
+        		stash = NULL;
+    		}
+			return (NULL);
+		}
 		buffer[nbytes] = '\0';
 		stash = ft_strjoin(stash, buffer);
+		free (buffer);
 		if (ft_test_n(stash))
 		{
 			line = ft_line(stash);
@@ -37,6 +53,11 @@ char	*get_next_line(int fd)
 		line = ft_strdup(stash);
 		free(stash);
 		stash = NULL;
+	}
+	if (line == NULL && stash)
+	{
+    	free(stash);
+    	stash = NULL;
 	}
 	return (line);
 }
@@ -53,13 +74,14 @@ char	*ft_strjoin(char const *stash, char const *buffer)
 		if (!stash)
 			return (NULL);
 	}
-	if (!buffer)
-		return (NULL);
 	a = -1;
 	y = 0;
 	new_str = malloc(sizeof(char) * (ft_strlen(stash) + ft_strlen(buffer) + 1));
 	if (!new_str)
+	{
+		free ((char *)stash);
 		return (NULL);
+	}
 	while (stash[++a])
 		new_str[a] = stash[a];
 	while (buffer[y])
@@ -81,10 +103,7 @@ void	*ft_calloc(size_t nmemb, size_t size)
 	if (!ptr)
 		return (NULL);
 	while (y < nmemb * size)
-	{
-		ptr[y] = 0;
-		y++;
-	}
+		ptr[y++] = 0;
 	return (ptr);
 }
 
@@ -92,6 +111,8 @@ size_t	ft_strlen(const char *s)
 {
 	int	y;
 
+	if (!s)
+		return (0);
 	y = 0;
 	while (s[y])
 		y++;
@@ -102,6 +123,8 @@ int	ft_test_n(char *stash)
 {
 	int	x;
 
+	if (!stash)
+		return (0);
 	x = 0;
 	while (stash[x])
 	{
@@ -112,17 +135,30 @@ int	ft_test_n(char *stash)
 	return (0);
 }
 
-#include <stdio.h>
-int main(void)
-{
-	int fd;
+// #include <stdio.h>
+// int main(void)
+// {
+// 	int fd;
+// 	char *line;
 
-	fd = open("sample.txt", O_RDONLY);
-	printf("%s", get_next_line(fd));
-	printf("%s", get_next_line(fd));
-	printf("%s", get_next_line(fd));
-	printf("%s", get_next_line(fd));
-	printf("%s", get_next_line(fd));
-	printf("%s", get_next_line(fd));
-	return (0);
-}
+// 	fd = open("sample.txt", O_RDONLY);
+// 	line = get_next_line(fd);
+// 	printf("%s", line);
+// 	free (line);
+	// line = get_next_line(fd);
+	// printf("%s", line);
+	// free (line);
+	// line = get_next_line(fd);
+	// printf("%s", line);
+	// free (line);
+	// line = get_next_line(fd);
+	// printf("%s", line);
+	// free (line);
+	// line = get_next_line(fd);
+	// printf("%s", line);
+	// free (line);
+	// line = get_next_line(fd);
+	// printf("%s", line);
+	// free (line);
+// 	return (0);
+// }

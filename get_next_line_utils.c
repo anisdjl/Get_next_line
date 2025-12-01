@@ -6,7 +6,7 @@
 /*   By: adjelili <adjelili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 14:39:32 by adjelili          #+#    #+#             */
-/*   Updated: 2025/11/28 18:30:25 by adjelili         ###   ########.fr       */
+/*   Updated: 2025/12/01 12:14:34 by adjelili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,22 +21,18 @@ char	*ft_line(char *stash)
 	while (stash[t] != '\n')
 		t++;
 	line = malloc(sizeof(char) * (t + 2));
+	if (!line)
+		return (NULL);
 	t = 0;
 	while (stash[t] != '\n')
 	{
 		line[t] = stash[t];
 		t++;
 	}
-	line[t] = '\n';
-	line[t + 1] = '\0';
+	if (stash[t] == '\n')
+		line[t++] = '\n';
+	line[t] = '\0';
 	return (line);
-}
-
-size_t	min(size_t n1, size_t n2)
-{
-	if (n1 <= n2)
-		return (n1);
-	return (n2);
 }
 
 char	*ft_substr(char *stash, unsigned int start, size_t len)
@@ -48,9 +44,16 @@ char	*ft_substr(char *stash, unsigned int start, size_t len)
 	y = 0;
 	if (start >= ft_strlen(stash))
 		return (ft_strdup(""));
-	str = malloc((min(len, ft_strlen(stash) - start) + 1));
+	if (len <= (ft_strlen(stash) - start))
+		str = malloc(sizeof(char) * (len + 1));
+	else
+		str = malloc(sizeof(char) * (ft_strlen(stash) - start + 1));
 	if (!str)
+	{
+		free (stash);
+		stash = NULL;
 		return (NULL);
+	}
 	a = start;
 	while (y < len && stash[a])
 		str[y++] = stash[a++];
@@ -74,7 +77,7 @@ char	*ft_update_stash(char *stash)
 	return (new_stash);
 }
 
-char	*ft_strdup(const char *s)
+char	*ft_strdup(char *s)
 {
 	char	*new_str;
 	int		a;
@@ -82,7 +85,7 @@ char	*ft_strdup(const char *s)
 	a = 0;
 	while (s[a])
 		a++;
-	new_str = malloc(sizeof(char) * a + 1);
+	new_str = malloc(sizeof(char) * (a + 1));
 	if (!new_str)
 		return (0);
 	a = 0;
