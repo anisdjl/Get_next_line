@@ -6,7 +6,7 @@
 /*   By: adjelili <adjelili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 14:39:32 by adjelili          #+#    #+#             */
-/*   Updated: 2025/12/01 12:14:34 by adjelili         ###   ########.fr       */
+/*   Updated: 2025/12/02 10:10:39 by adjelili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,4 +96,29 @@ char	*ft_strdup(char *s)
 	}
 	new_str[a] = '\0';
 	return (new_str);
+}
+
+char	*read_and_fill(int fd, char *stash)
+{
+	char	*buffer;
+	int		nbytes;
+
+	nbytes = 1;
+	while (nbytes != 0 && !ft_test_n(stash))
+	{
+		buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+		if (!buffer)
+			return (NULL);
+		nbytes = read(fd, buffer, BUFFER_SIZE);
+		if (nbytes < 0)
+		{
+			free(buffer);
+			free(stash);
+			return (NULL);
+		}
+		buffer[nbytes] = '\0';
+		stash = ft_strjoin(stash, buffer);
+		free(buffer);
+	}
+	return (stash);
 }

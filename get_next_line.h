@@ -6,7 +6,7 @@
 /*   By: adjelili <adjelili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 14:38:11 by adjelili          #+#    #+#             */
-/*   Updated: 2025/12/01 12:13:33 by adjelili         ###   ########.fr       */
+/*   Updated: 2025/12/02 10:08:58 by adjelili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,5 +31,6 @@ char	*ft_line(char *stash);
 char	*ft_substr(char *stash, unsigned int start, size_t len);
 char	*ft_update_stash(char *stash);
 char	*ft_strdup(char *s);
+char	*read_and_fill(int fd, char *stash);
 
 #endif

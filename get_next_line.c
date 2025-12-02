@@ -6,7 +6,7 @@
 /*   By: adjelili <adjelili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 14:39:27 by adjelili          #+#    #+#             */
-/*   Updated: 2025/12/01 16:49:54 by adjelili         ###   ########.fr       */
+/*   Updated: 2025/12/02 10:36:50 by adjelili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,51 +14,27 @@
 
 char	*get_next_line(int fd)
 {
-	char		*buffer;
 	static char	*stash;
 	char		*line;
-	int			nbytes;
 
-	line = NULL;
 	if (BUFFER_SIZE <= 0 || fd < 0)
 		return (NULL);
-	nbytes = 1;
-	while (line == NULL && nbytes != 0)
+	stash = read_and_fill(fd, stash);
+	if (!stash || stash[0] == '\0')
 	{
-		buffer = malloc(sizeof(char) * (BUFFER_SIZE) + 1);
-		if (!buffer)
-			return (NULL);
-		nbytes = read(fd, buffer, BUFFER_SIZE);
-		if (nbytes < 0)
-		{
-			free (buffer);
-			if (stash)
-    		{
-        		free(stash);
-        		stash = NULL;
-    		}
-			return (NULL);
-		}
-		buffer[nbytes] = '\0';
-		stash = ft_strjoin(stash, buffer);
-		free (buffer);
-		if (ft_test_n(stash))
-		{
-			line = ft_line(stash);
-			stash = ft_update_stash(stash);
-		}
-	}
-	if (line == NULL && stash && stash[0] != '\0')
-	{
-		line = ft_strdup(stash);
 		free(stash);
 		stash = NULL;
+		return (NULL);
 	}
-	if (line == NULL && stash)
+	if (ft_test_n(stash))
 	{
-    	free(stash);
-    	stash = NULL;
+		line = ft_line(stash);
+		stash = ft_update_stash(stash);
+		return (line);
 	}
+	line = ft_strdup(stash);
+	free(stash);
+	stash = NULL;
 	return (line);
 }
 
@@ -145,20 +121,20 @@ int	ft_test_n(char *stash)
 // 	line = get_next_line(fd);
 // 	printf("%s", line);
 // 	free (line);
-	// line = get_next_line(fd);
-	// printf("%s", line);
-	// free (line);
-	// line = get_next_line(fd);
-	// printf("%s", line);
-	// free (line);
-	// line = get_next_line(fd);
-	// printf("%s", line);
-	// free (line);
-	// line = get_next_line(fd);
-	// printf("%s", line);
-	// free (line);
-	// line = get_next_line(fd);
-	// printf("%s", line);
-	// free (line);
+// 	line = get_next_line(fd);
+// 	printf("%s", line);
+// 	free (line);
+// 	line = get_next_line(fd);
+// 	printf("%s", line);
+// 	free (line);
+// 	line = get_next_line(fd);
+// 	printf("%s", line);
+// 	free (line);
+// 	line = get_next_line(fd);
+// 	printf("%s", line);
+// 	free (line);
+// 	line = get_next_line(fd);
+// 	printf("%s", line);
+// 	free (line);
 // 	return (0);
 // }
